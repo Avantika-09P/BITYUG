@@ -1,0 +1,45 @@
+document.addEventListener('DOMContentLoaded', (event) => {
+    console.log("Website loaded successfully!");
+
+    const scrollButton = document.createElement('button');
+    scrollButton.textContent = '↑ Top';
+    scrollButton.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        border: none;
+        background-color: #00e676; /* Tech color */
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        display: none;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        z-index: 1000; /* Ensure it's above other elements */
+        transition: background-color 0.3s ease;
+    `;
+    document.body.appendChild(scrollButton);
+
+    scrollButton.addEventListener('mouseenter', () => {
+        scrollButton.style.backgroundColor = '#00c853'; /* Darker hover */
+    });
+    scrollButton.addEventListener('mouseleave', () => {
+        scrollButton.style.backgroundColor = '#00e676';
+    });
+
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) { // Show after more scrolling for better effect
+            scrollButton.style.display = 'block';
+        } else {
+            scrollButton.style.display = 'none';
+        }
+    });
+
+    scrollButton.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
